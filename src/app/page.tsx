@@ -1,69 +1,106 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import BrowserMock from "@/components/BrowserMock";
+import { accentClass, projects } from "@/content/projects";
+import { site } from "@/content/site";
+
+const approach = [
+  {
+    title: "I can explain every line I ship",
+    body: "If the AI wrote it, I have read it, run it and can say what breaks when you change it. Nothing merges that I could not have debugged myself.",
+  },
+  {
+    title: "I verify instead of trusting",
+    body: "Tests, evals and review agents turn 'looks right' into pass or fail. Each project shows where that caught a real mistake.",
+  },
+  {
+    title: "I build my own tooling",
+    body: "Skills, agents, plugins and MCP servers that encode a project's conventions, so the tenth feature is as consistent as the first.",
+  },
+  {
+    title: "I pick the tool for the task",
+    body: "Different tools and models for sketching, building, reviewing and bulk work. Each project page explains the choice.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <span className="eyebrow">{site.role}</span>
+            <h1 className="display-hero">
+              I write code, and I can show you how I work with AI to ship it.
+            </h1>
+            <p className="dek-lg">
+              Three projects. Each one lists what it was built with, which AI tools and models
+              I used, the custom tooling I built, and why.
+            </p>
+            <div className="hero-actions">
+              <Link href="/#work" className="cta">
+                <span className="cta-icon" aria-hidden="true">
+                  {"</>"}
+                </span>
+                See the work
+              </Link>
+              <Link href="/about" className="btn-secondary">
+                About me
+              </Link>
+            </div>
+          </div>
+          <div className={accentClass(0)}>
+            <BrowserMock variant={projects[0].mock} url={projects[0].url} lifted />
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="section inverse" id="work">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Selected work</span>
+            <h2 className="display-lg">Three projects, and how each one was built</h2>
+          </div>
+          <div className="grid-3">
+            {projects.map((p, i) => (
+              <Link key={p.slug} href={`/projects/${p.slug}`} className={`project-card ${accentClass(i)}`}>
+                <BrowserMock variant={p.mock} url={p.url} />
+                <div className="card-body">
+                  <span className="eyebrow-loose muted">
+                    {p.kind} · {p.year}
+                    {p.confidential && " · Private"}
+                  </span>
+                  <h3 className="display-md">{p.name}</h3>
+                  <p className="dek-md">{p.tagline}</p>
+                  <ul className="chips" aria-label="Main AI tools">
+                    {p.primaryTools.map((t) => (
+                      <li key={t} className="chip">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="section" id="approach">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Approach</span>
+            <h2 className="display-lg">How I work with AI</h2>
+          </div>
+          <div className="grid-2">
+            {approach.map((a) => (
+              <article key={a.title} className="card">
+                <h3 className="display-md">{a.title}</h3>
+                <p>{a.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
